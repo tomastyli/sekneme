@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seknem.cz | Dokonalý trávník a čistá zahrada v Brně</title>
+  <meta name="description" content="Prémiová údržba zeleně v Brně a okolí. Sečení trávy, celoroční péče o zahrady, úklid pozemků, vertikutace a hnojení. Spočítejte si cenu online." />
+  <meta name="theme-color" content="#14361F" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Seknem.cz | Údržba zeleně v Brně" />
+  <meta property="og:description" content="Dokonalý trávník a čistá zahrada. Spočítejte si orientační cenu údržby online." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: distinctive editorial serif + clean grotesque, plná podpora české diakritiky -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:   '#F7F8F4',
+            cloud:   '#FFFFFF',
+            forest:  '#14361F',
+            forest2: '#1E4D30',
+            moss:    '#2F6B43',
+            grass:   '#4F9A2E',
+            fresh:   '#7DBF45',
+            lime:    '#A7D86B',
+            ink:     '#11201A',
+            muted:   '#5A6B5E',
+            line:    '#E4E8DE',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightish: '-0.02em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --paper:#F7F8F4; --forest:#14361F; --moss:#2F6B43;
+      --grass:#4F9A2E; --fresh:#7DBF45; --lime:#A7D86B;
+      --line:#E4E8DE; --ink:#11201A; --muted:#5A6B5E;
+    }
+    html{ scroll-behavior:smooth; }
+    body{ background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
+
+    ::selection{ background:var(--lime); color:var(--forest); }
+
+    /* Jemné akcentové kurzívy v nadpisech */
+    .accent-italic{ font-style:italic; font-weight:400; color:var(--moss); }
+
+    /* SIGNATURE MOTIF: sečené pruhy trávníku */
+    .lawn-stripes{
+      background-color:#1c4a2c;
+      background-image:repeating-linear-gradient(
+        102deg,
+        #1c4a2c 0, #1c4a2c 26px,
+        #225836 26px, #225836 52px
+      );
+    }
+    .lawn-stripes-light{
+      background-color:#dfead2;
+      background-image:repeating-linear-gradient(
+        102deg,
+        #dfead2 0, #dfead2 22px,
+        #cfe1bd 22px, #cfe1bd 44px
+      );
+    }
+    .lawn-stripes-neglect{
+      background-color:#9aa45a;
+      background-image:repeating-linear-gradient(
+        102deg,
+        #9aa45a 0, #9aa45a 9px,
+        #8c9a4e 9px, #8c9a4e 18px,
+        #a7af6a 18px, #a7af6a 25px
+      );
+    }
+
+    /* Hairline pruh jako dělící prvek */
+    .stripe-rule{
+      height:6px;
+      background-image:repeating-linear-gradient(90deg,
+        var(--fresh) 0, var(--fresh) 14px,
+        transparent 14px, transparent 24px);
+      border-radius:99px;
+    }
+
+    /* Range slider, vlastní vzhled */
+    input[type="range"]{ -webkit-appearance:none; appearance:none; background:transparent; cursor:pointer; }
+    input[type="range"]::-webkit-slider-runnable-track{
+      height:8px; border-radius:99px;
+      background:linear-gradient(90deg, var(--grass) var(--fill,30%), #E4E8DE var(--fill,30%));
+    }
+    input[type="range"]::-moz-range-track{
+      height:8px; border-radius:99px; background:#E4E8DE;
+    }
+    input[type="range"]::-moz-range-progress{ height:8px; border-radius:99px; background:var(--grass); }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none; appearance:none;
+      margin-top:-9px; height:26px; width:26px; border-radius:50%;
+      background:var(--forest); border:4px solid #fff;
+      box-shadow:0 4px 14px rgba(20,54,31,.35);
+      transition:transform .15s ease;
+    }
+    input[type="range"]::-moz-range-thumb{
+      height:26px; width:26px; border-radius:50%;
+      background:var(--forest); border:4px solid #fff;
+      box-shadow:0 4px 14px rgba(20,54,31,.35);
+    }
+    input[type="range"]:active::-webkit-slider-thumb{ transform:scale(1.12); }
+    input[type="range"]:focus-visible::-webkit-slider-thumb{ outline:3px solid var(--lime); outline-offset:2px; }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in{ opacity:1; transform:none; }
+
+    /* Hero stagger */
+    @keyframes riseIn{ from{ opacity:0; transform:translateY(22px);} to{ opacity:1; transform:none;} }
+    .rise{ opacity:0; animation:riseIn .9s cubic-bezier(.2,.7,.2,1) forwards; }
+
+    /* Before / After táhlo */
+    .ba-clip{ clip-path:inset(0 0 0 0); }
+
+    /* Decentní zrno pro prémiový pocit */
+    .grain::before{
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.035;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .card-hover{ transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
+    .card-hover:hover{ transform:translateY(-6px); box-shadow:0 24px 50px -28px rgba(20,54,31,.4); border-color:var(--fresh); }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal,.rise{ transition:none; animation:none; opacity:1; transform:none; }
+      html{ scroll-behavior:auto; }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- ============ HLAVIČKA ============ -->
+  <header id="hlavicka" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div id="nav-inner" class="mt-3 flex items-center justify-between rounded-2xl border border-transparent px-4 py-2.5 transition-all duration-300">
+        <!-- Logo (značku klienta lze nahradit jeho PNG) -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="Seknem.cz, domů">
+          <span class="grid place-items-center w-10 h-10 rounded-full bg-forest text-fresh shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 20c2-6 3-9 4-13M8 20c1.5-5 2-8 2.5-12M13 20c1-5 1.5-8 1.5-11M18 20c.5-4 .5-6 1-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M2.5 20.5h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="leading-none">
+            <span class="block font-display text-xl font-semibold text-forest tracking-tightish">Seknem<span class="text-grass">.cz</span></span>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mt-0.5">Údržba zeleně</span>
+          </span>
+        </a>
+
+        <!-- Navigace, desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest/80">
+          <a href="#sluzby" class="hover:text-grass transition-colors">Služby</a>
+          <a href="#kalkulacka" class="hover:text-grass transition-colors">Kalkulačka</a>
+          <a href="#galerie" class="hover:text-grass transition-colors">Galerie</a>
+          <a href="#kontakt" class="hover:text-grass transition-colors">Kontakt</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+420777123456" class="hidden sm:grid place-items-center w-10 h-10 rounded-full border border-line bg-cloud text-forest hover:border-grass transition-colors" aria-label="Zavolat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2 1c1 2 3 4 5 5l1-2 5 2v3c0 1-1 2-2 2C12 23 1 12 1 5c0-1 1-2 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#kalkulacka" class="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-paper hover:bg-forest2 transition-colors shadow-sm">
+            Spočítat cenu
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <!-- Atmosféra: jemné světlo zhora + dekorativní pruhový blok -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#ffffff_0%,#F7F8F4_45%,#EEF2E6_100%)]"></div>
+    <div class="pointer-events-none absolute -right-24 top-24 hidden lg:block w-80 h-80 rounded-full opacity-[0.07] lawn-stripes blur-2xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Text -->
+        <div class="lg:col-span-7">
+          <span class="rise inline-flex items-center gap-2 rounded-full border border-line bg-cloud px-4 py-1.5 text-xs font-semibold text-moss" style="animation-delay:.05s">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-fresh opacity-70 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-grass"></span></span>
+            Brno a okolí, do 25 km
+          </span>
+
+          <h1 class="rise mt-6 font-display font-semibold text-forest tracking-tightish text-[2.7rem] leading-[1.05] sm:text-6xl lg:text-[4.4rem]" style="animation-delay:.12s">
+            Dokonalý trávník<br class="hidden sm:block" />
+            a <span class="accent-italic">čistá zahrada</span><br class="hidden sm:block" />
+            v Brně.
+          </h1>
+
+          <p class="rise mt-6 max-w-xl text-lg text-muted leading-relaxed" style="animation-delay:.2s">
+            Postaráme se o vaši zeleň od jara do podzimu. Pravidelné sečení, péče o zahradu i jednorázový úklid pozemku. Bez starostí, s precizností do posledního stébla.
+          </p>
+
+          <div class="rise mt-9 flex flex-col sm:flex-row gap-3" style="animation-delay:.28s">
+            <a href="#kalkulacka" class="group inline-flex items-center justify-center gap-2 rounded-full bg-grass px-7 py-4 text-base font-semibold text-white hover:bg-moss transition-colors shadow-lg shadow-grass/25">
+              Spočítat cenu údržby
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#galerie" class="inline-flex items-center justify-center gap-2 rounded-full border border-line bg-cloud px-7 py-4 text-base font-semibold text-forest hover:border-grass transition-colors">
+              Naše práce
+            </a>
+          </div>
+
+          <!-- Mikro důvěra -->
+          <div class="rise mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-muted" style="animation-delay:.36s">
+            <span class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#4F9A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Cena předem, jasně</span>
+            <span class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#4F9A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Vlastní technika</span>
+            <span class="flex items-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#4F9A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Odvoz odpadu v ceně</span>
+          </div>
+        </div>
+
+        <!-- Vizuál: karta s pruhovaným trávníkem -->
+        <div class="lg:col-span-5 rise" style="animation-delay:.24s">
+          <div class="relative">
+            <div class="relative grain overflow-hidden rounded-[2rem] border border-line shadow-2xl shadow-forest/20 aspect-[4/5]">
+              <!-- Slot pro reálnou fotku klienta. Zatím dekorativní pruhovaný trávník. -->
+              <div class="absolute inset-0 lawn-stripes"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent"></div>
+              <!-- Detail "po seči" -->
+              <div class="absolute left-5 bottom-5 right-5 flex items-end justify-between">
+                <div class="rounded-2xl bg-cloud/95 backdrop-blur px-5 py-4 shadow-lg">
+                  <div class="text-xs font-semibold uppercase tracking-widest text-grass">Výsledek</div>
+                  <div class="font-display text-xl text-forest leading-tight mt-0.5">Trávník jako<br/>na golfu</div>
+                </div>
+                <div class="grid place-items-center w-14 h-14 rounded-full bg-fresh text-forest font-display text-lg font-semibold shadow-lg">✓</div>
+              </div>
+            </div>
+            <!-- Plovoucí štítek -->
+            <div class="absolute -left-4 top-8 hidden sm:flex items-center gap-2 rounded-2xl bg-cloud px-4 py-3 shadow-xl border border-line">
+              <span class="grid place-items-center w-9 h-9 rounded-full bg-paper text-grass">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="text-sm"><span class="block font-semibold text-forest leading-none">Brno</span><span class="text-xs text-muted">a okolí</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- dělící pruh -->
+  <div class="mx-auto max-w-7xl px-5 sm:px-8"><div class="stripe-rule opacity-60"></div></div>
+
+  <!-- ============ SLUŽBY ============ -->
+  <section id="sluzby" class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-grass">Co děláme</span>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-forest tracking-tightish">
+          Kompletní péče <span class="accent-italic">o vaši zeleň</span>
+        </h2>
+        <p class="mt-4 text-lg text-muted">Jedna firma pro celou sezónu. Od první jarní seče po podzimní úklid listí.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- karta -->
+        <article class="card-hover reveal group rounded-3xl border border-line bg-cloud p-7">
+          <span class="grid place-items-center w-13 h-13 w-[3.25rem] h-[3.25rem] rounded-2xl bg-paper text-grass group-hover:bg-forest group-hover:text-fresh transition-colors">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 19c1.5-5 2-8 2.5-12M9 19c1-4.5 1.3-7 1.5-11M14 19c.7-4 .8-6 1-9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 19.5h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="19.5" cy="16.5" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold text-forest">Sečení trávy a mulčování</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-muted">Pravidelné i jednorázové sečení. Posekanou trávu odvezeme, nebo namulčujeme zpět jako hnojivo.</p>
+        </article>
+
+        <article class="card-hover reveal group rounded-3xl border border-line bg-cloud p-7" style="transition-delay:.05s">
+          <span class="grid place-items-center w-[3.25rem] h-[3.25rem] rounded-2xl bg-paper text-grass group-hover:bg-forest group-hover:text-fresh transition-colors">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 21c4-3 7-6 7-10a7 7 0 00-14 0c0 4 3 7 7 10Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 11c0-2 1-3.5 3-4M12 13c0-1.5-1-2.8-2.5-3.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold text-forest">Celoroční péče o zahrady</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-muted">Stříhání keřů, péče o záhony, plení a sezónní práce. O zahradu se staráme po celý rok.</p>
+        </article>
+
+        <article class="card-hover reveal group rounded-3xl border border-line bg-cloud p-7" style="transition-delay:.1s">
+          <span class="grid place-items-center w-[3.25rem] h-[3.25rem] rounded-2xl bg-paper text-grass group-hover:bg-forest group-hover:text-fresh transition-colors">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M14 4l-2 5 5-1-3 4 5 1-6 1 2 5-4-4-4 4 2-5-6-1 5-1-3-4 5 1-2-5 4 3 3-3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold text-forest">Úklid pozemků a listí</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-muted">Vyčistíme zarostlý nebo zanedbaný pozemek. Hrabání listí, odvoz odpadu a kompletní úklid plochy.</p>
+        </article>
+
+        <article class="card-hover reveal group rounded-3xl border border-line bg-cloud p-7" style="transition-delay:.15s">
+          <span class="grid place-items-center w-[3.25rem] h-[3.25rem] rounded-2xl bg-paper text-grass group-hover:bg-forest group-hover:text-fresh transition-colors">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 20V9M10 20V6M15 20v-7M20 20v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 20.5h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <h3 class="mt-5 font-display text-xl font-semibold text-forest">Vertikutace a hnojení</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-muted">Provzdušníme půdu, odstraníme mech a plsť. Správným hnojením vrátíme trávníku sytě zelenou barvu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KALKULAČKA ============ -->
+  <section id="kalkulacka" class="py-20 sm:py-28 bg-forest text-paper relative overflow-hidden grain">
+    <div class="pointer-events-none absolute inset-0 opacity-[0.10] lawn-stripes"></div>
+    <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-fresh">Kalkulačka údržby</span>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold tracking-tightish">
+          Spočítejte si cenu <span class="italic text-lime font-normal">za pár sekund</span>
+        </h2>
+        <p class="mt-4 text-lg text-paper/70">Tři údaje a hned víte, na čem jste. Cena je orientační, finální nabídku potvrdíme po obhlídce.</p>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-5 gap-6 items-stretch reveal">
+        <!-- Vstupy -->
+        <div class="lg:col-span-3 rounded-3xl bg-cloud text-ink p-7 sm:p-9">
+          <!-- Plocha -->
+          <div>
+            <div class="flex items-end justify-between">
+              <label for="area" class="text-sm font-semibold uppercase tracking-wider text-muted">Plocha pozemku</label>
+              <div class="font-display text-3xl font-semibold text-forest leading-none">
+                <span id="areaVal">500</span> <span class="text-lg text-muted">m²</span>
+              </div>
+            </div>
+            <input id="area" type="range" min="50" max="2500" step="10" value="500" class="mt-4 w-full" aria-label="Plocha pozemku v metrech čtverečních" />
+            <div class="mt-1.5 flex justify-between text-xs text-muted"><span>50 m²</span><span>2 500 m²</span></div>
+
+            <!-- vizuál pozemku s pruhy -->
+            <div class="mt-5 h-16 rounded-2xl overflow-hidden border border-line relative bg-paper">
+              <div id="plotFill" class="absolute inset-y-0 left-0 lawn-stripes-light transition-all duration-300" style="width:30%"></div>
+              <div class="absolute inset-0 grid place-items-center text-xs font-semibold text-forest/70">náhled rozlohy</div>
+            </div>
+          </div>
+
+          <!-- Frekvence -->
+          <div class="mt-8">
+            <span class="text-sm font-semibold uppercase tracking-wider text-muted">Frekvence</span>
+            <div class="mt-3 grid grid-cols-2 gap-3" role="group" aria-label="Frekvence údržby">
+              <button type="button" data-group="freq" data-val="once" class="opt rounded-2xl border-2 border-line px-4 py-4 text-left transition-all">
+                <span class="block font-semibold text-forest">Jednorázově</span>
+                <span class="block text-xs text-muted mt-0.5">Jednou a hotovo</span>
+              </button>
+              <button type="button" data-group="freq" data-val="regular" class="opt is-active rounded-2xl border-2 px-4 py-4 text-left transition-all">
+                <span class="block font-semibold text-forest">Pravidelně</span>
+                <span class="block text-xs text-muted mt-0.5">Sleva 25 % na seč</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stav pozemku -->
+          <div class="mt-8">
+            <span class="text-sm font-semibold uppercase tracking-wider text-muted">Stav pozemku</span>
+            <div class="mt-3 grid grid-cols-2 gap-3" role="group" aria-label="Stav pozemku">
+              <button type="button" data-group="cond" data-val="maintained" class="opt is-active rounded-2xl border-2 px-4 py-4 text-left transition-all">
+                <span class="block font-semibold text-forest">Udržovaný</span>
+                <span class="block text-xs text-muted mt-0.5">Nízká, sekaná tráva</span>
+              </button>
+              <button type="button" data-group="cond" data-val="neglected" class="opt rounded-2xl border-2 border-line px-4 py-4 text-left transition-all">
+                <span class="block font-semibold text-forest">Zanedbaný</span>
+                <span class="block text-xs text-muted mt-0.5">Vysoká tráva, příplatek</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Výsledek -->
+        <div class="lg:col-span-2 rounded-3xl bg-forest2 border border-white/10 p-7 sm:p-9 flex flex-col">
+          <span class="text-sm font-semibold uppercase tracking-wider text-fresh">Orientační cena</span>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span id="price" class="font-display text-5xl sm:text-6xl font-semibold leading-none">1 280</span>
+            <span class="text-2xl font-display">Kč</span>
+          </div>
+          <p id="priceNote" class="mt-3 text-sm text-paper/70 leading-relaxed">Cena za jednu seč při pravidelné péči o udržovaný pozemek.</p>
+
+          <div class="mt-6 space-y-2 text-sm text-paper/80 border-t border-white/10 pt-5">
+            <div class="flex justify-between"><span>Plocha</span><span id="sumArea" class="font-medium">500 m²</span></div>
+            <div class="flex justify-between"><span>Frekvence</span><span id="sumFreq" class="font-medium">Pravidelně</span></div>
+            <div class="flex justify-between"><span>Stav</span><span id="sumCond" class="font-medium">Udržovaný</span></div>
+          </div>
+
+          <button id="ctaPoptat" type="button" class="mt-auto pt-7 group">
+            <span class="flex items-center justify-center gap-2 w-full rounded-full bg-fresh px-6 py-4 text-base font-semibold text-forest hover:bg-lime transition-colors shadow-lg">
+              Nezávazně poptat tuto cenu
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <p class="mt-3 text-center text-xs text-paper/50">Žádný závazek. Ozveme se do 24 hodin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section id="galerie" class="py-20 sm:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-grass">Naše práce</span>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-forest tracking-tightish">
+          Rozdíl, který <span class="accent-italic">je vidět</span>
+        </h2>
+        <p class="mt-4 text-lg text-muted">Přetáhněte posuvníkem a podívejte se na proměnu zanedbaného pozemku.</p>
+      </div>
+
+      <!-- Interaktivní před / po -->
+      <div class="mt-12 reveal">
+        <div id="ba" class="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-[2rem] overflow-hidden border border-line shadow-2xl shadow-forest/15 select-none cursor-ew-resize grain">
+          <!-- PO (vespod). Slot pro reálnou fotku "po seči". -->
+          <div class="absolute inset-0 lawn-stripes"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-forest/30 to-transparent"></div>
+          <span class="absolute right-4 bottom-4 rounded-full bg-fresh px-4 py-1.5 text-sm font-semibold text-forest shadow">PO</span>
+
+          <!-- PŘED (klip). Slot pro reálnou fotku "před". -->
+          <div id="baBefore" class="absolute inset-0 ba-clip" style="clip-path:inset(0 50% 0 0)">
+            <div class="absolute inset-0 lawn-stripes-neglect"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+            <span class="absolute left-4 bottom-4 rounded-full bg-cloud px-4 py-1.5 text-sm font-semibold text-forest shadow">PŘED</span>
+          </div>
+
+          <!-- Táhlo -->
+          <div id="baHandle" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.1)]" style="left:50%">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-12 h-12 rounded-full bg-white shadow-xl">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5" stroke="#14361F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid prací (sloty pro fotky z IG klienta) -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure class="reveal group relative aspect-square rounded-2xl overflow-hidden border border-line grain">
+          <div class="absolute inset-0 lawn-stripes-light"></div>
+          <figcaption class="absolute left-3 bottom-3 text-xs font-semibold text-forest/70">Posekaný trávník</figcaption>
+        </figure>
+        <figure class="reveal group relative aspect-square rounded-2xl overflow-hidden border border-line grain" style="transition-delay:.05s">
+          <div class="absolute inset-0 lawn-stripes"></div>
+          <figcaption class="absolute left-3 bottom-3 text-xs font-semibold text-paper">Pruhy po seči</figcaption>
+        </figure>
+        <figure class="reveal group relative aspect-square rounded-2xl overflow-hidden border border-line grain" style="transition-delay:.1s">
+          <div class="absolute inset-0" style="background:linear-gradient(160deg,#2F6B43,#14361F)"></div>
+          <figcaption class="absolute left-3 bottom-3 text-xs font-semibold text-paper">Čistá zahrada</figcaption>
+        </figure>
+        <figure class="reveal group relative aspect-square rounded-2xl overflow-hidden border border-line grain" style="transition-delay:.15s">
+          <div class="absolute inset-0 lawn-stripes-light"></div>
+          <div class="absolute inset-0 bg-gradient-to-br from-transparent to-fresh/30"></div>
+          <figcaption class="absolute left-3 bottom-3 text-xs font-semibold text-forest/70">Upravený záhon</figcaption>
+        </figure>
+      </div>
+      <p class="mt-4 text-sm text-muted">Tyto dlaždice jsou připravené sloty. Stačí doplnit reálné fotky z Instagramu klienta.</p>
+    </div>
+  </section>
+
+  <!-- ============ KONTAKT ============ -->
+  <section id="kontakt" class="py-20 sm:py-28 bg-paper">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- Levý sloupec, info -->
+        <div class="reveal">
+          <span class="text-sm font-semibold uppercase tracking-[0.2em] text-grass">Kontakt</span>
+          <h2 class="mt-3 font-display text-4xl sm:text-5xl font-semibold text-forest tracking-tightish">
+            Pojďme se domluvit <span class="accent-italic">na termínu</span>
+          </h2>
+          <p class="mt-4 text-lg text-muted max-w-md">Napište nám pár slov o vašem pozemku. Ozveme se zpravidla do 24 hodin a domluvíme nezávaznou obhlídku.</p>
+
+          <div class="mt-10 space-y-4">
+            <a href="tel:+420777123456" class="flex items-center gap-4 group">
+              <span class="grid place-items-center w-12 h-12 rounded-2xl bg-cloud border border-line text-grass group-hover:border-grass transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4h3l2 5-2 1c1 2 3 4 5 5l1-2 5 2v3c0 1-1 2-2 2C12 23 1 12 1 5c0-1 1-2 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="block text-xs uppercase tracking-wider text-muted">Telefon</span><span class="block font-semibold text-forest text-lg">+420 777 123 456</span></span>
+            </a>
+            <a href="mailto:info@seknem.cz" class="flex items-center gap-4 group">
+              <span class="grid place-items-center w-12 h-12 rounded-2xl bg-cloud border border-line text-grass group-hover:border-grass transition-colors">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span><span class="block text-xs uppercase tracking-wider text-muted">E-mail</span><span class="block font-semibold text-forest text-lg">info@seknem.cz</span></span>
+            </a>
+            <div class="flex items-center gap-4">
+              <span class="grid place-items-center w-12 h-12 rounded-2xl bg-cloud border border-line text-grass">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span><span class="block text-xs uppercase tracking-wider text-muted">Působnost</span><span class="block font-semibold text-forest text-lg">Brno a okolí, do 25 km</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulář -->
+        <div class="reveal rounded-3xl bg-cloud border border-line p-7 sm:p-9 shadow-xl shadow-forest/5">
+          <form id="poptavka" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-1">
+                <label for="name" class="block text-sm font-medium text-forest mb-1.5">Jméno <span class="text-grass">*</span></label>
+                <input id="name" name="name" type="text" required placeholder="Jan Novák" class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-forest placeholder:text-muted/60 focus:outline-none focus:border-grass focus:ring-2 focus:ring-grass/20 transition" />
+              </div>
+              <div class="sm:col-span-1">
+                <label for="phone" class="block text-sm font-medium text-forest mb-1.5">Telefon <span class="text-grass">*</span></label>
+                <input id="phone" name="phone" type="tel" required placeholder="+420 777 123 456" class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-forest placeholder:text-muted/60 focus:outline-none focus:border-grass focus:ring-2 focus:ring-grass/20 transition" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="address" class="block text-sm font-medium text-forest mb-1.5">Adresa / lokalita</label>
+                <input id="address" name="address" type="text" placeholder="Ulice a část Brna, případně obec" class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-forest placeholder:text-muted/60 focus:outline-none focus:border-grass focus:ring-2 focus:ring-grass/20 transition" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="message" class="block text-sm font-medium text-forest mb-1.5">Zpráva</label>
+                <textarea id="message" name="message" rows="4" placeholder="Napište nám, co potřebujete..." class="w-full rounded-xl border border-line bg-paper px-4 py-3 text-forest placeholder:text-muted/60 focus:outline-none focus:border-grass focus:ring-2 focus:ring-grass/20 transition resize-none"></textarea>
+              </div>
+            </div>
+
+            <button id="submitBtn" type="submit" class="mt-5 w-full rounded-full bg-forest px-6 py-4 text-base font-semibold text-paper hover:bg-forest2 transition-colors shadow-lg disabled:opacity-60 disabled:cursor-not-allowed">
+              Odeslat nezávaznou poptávku
+            </button>
+
+            <p id="formMsg" class="mt-3 text-center text-sm hidden"></p>
+            <p class="mt-3 text-center text-xs text-muted">Odesláním souhlasíte se zpracováním údajů za účelem vyřízení poptávky.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PATIČKA ============ -->
+  <footer class="bg-forest text-paper/70">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-10 h-10 rounded-full bg-paper/10 text-fresh">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 20c2-6 3-9 4-13M8 20c1.5-5 2-8 2.5-12M13 20c1-5 1.5-8 1.5-11M18 20c.5-4 .5-6 1-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 20.5h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span><span class="block font-display text-lg font-semibold text-paper leading-none">Seknem<span class="text-fresh">.cz</span></span><span class="block text-[10px] uppercase tracking-[0.22em]">Údržba zeleně Brno</span></span>
+        </div>
+        <nav class="flex flex-wrap gap-x-7 gap-y-2 text-sm">
+          <a href="#sluzby" class="hover:text-fresh transition-colors">Služby</a>
+          <a href="#kalkulacka" class="hover:text-fresh transition-colors">Kalkulačka</a>
+          <a href="#galerie" class="hover:text-fresh transition-colors">Galerie</a>
+          <a href="#kontakt" class="hover:text-fresh transition-colors">Kontakt</a>
+        </nav>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+        <p>© <span id="year"></span> Seknem.cz, údržba zeleně v Brně a okolí. IČO: 000 000 00.</p>
+        <p>Web vytvořila agentura <span class="text-fresh font-medium">Statly</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILNÍ STICKY CTA ============ -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden">
+    <div class="m-3 flex gap-2 rounded-2xl bg-cloud/95 backdrop-blur border border-line p-2 shadow-2xl shadow-forest/20">
+      <a href="tel:+420777123456" class="flex-1 grid place-items-center rounded-xl border border-line py-3 text-sm font-semibold text-forest">Zavolat</a>
+      <a href="#kalkulacka" class="flex-[1.4] grid place-items-center rounded-xl bg-grass py-3 text-sm font-semibold text-white">Spočítat cenu</a>
+    </div>
+  </div>
+
+  <style>
+    /* aktivní stav voleb v kalkulačce */
+    .opt{ border-color:var(--line); background:#fff; }
+    .opt.is-active{ border-color:var(--grass); background:#F2F8EC; box-shadow:0 6px 20px -12px rgba(79,154,46,.6); }
+    .opt:hover{ border-color:var(--fresh); }
+  </style>
+
+  <script>
+  (function(){
+    "use strict";
+
+    /* ---------- Hlavička: změna při scrollu ---------- */
+    var navInner = document.getElementById('nav-inner');
+    function onScroll(){
+      if(window.scrollY > 20){
+        navInner.classList.add('bg-cloud/90','backdrop-blur','border-line','shadow-lg','shadow-forest/5');
+      } else {
+        navInner.classList.remove('bg-cloud/90','backdrop-blur','border-line','shadow-lg','shadow-forest/5');
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+
+    /* ---------- Reveal on scroll ---------- */
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    /* ---------- Rok v patičce ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ====================================================
+       KALKULAČKA ÚDRŽBY
+    ==================================================== */
+    var state = { area: 500, freq: 'regular', cond: 'maintained' };
+
+    var areaInput = document.getElementById('area');
+    var areaVal   = document.getElementById('areaVal');
+    var plotFill  = document.getElementById('plotFill');
+    var priceEl   = document.getElementById('price');
+    var priceNote = document.getElementById('priceNote');
+    var sumArea   = document.getElementById('sumArea');
+    var sumFreq   = document.getElementById('sumFreq');
+    var sumCond   = document.getElementById('sumCond');
+
+    var MIN_PRICE = 600; // minimální cena za výjezd
+
+    // Orientační sazba za m², s mírnou slevou pro větší plochy
+    function ratePerM2(a){
+      if(a <= 300) return 4.2;
+      if(a <= 800) return 3.2;
+      if(a <= 1500) return 2.5;
+      return 2.0;
+    }
+
+    function computePrice(){
+      var rate = ratePerM2(state.area);
+      var price = state.area * rate;
+      if(state.cond === 'neglected') price *= 1.6;   // příplatek za zanedbaný pozemek
+      if(state.freq === 'regular')  price *= 0.75;   // sleva 25 % za pravidelnost
+      price = Math.max(price, MIN_PRICE);
+      return Math.round(price / 10) * 10;            // zaokrouhlení na desetikoruny
+    }
+
+    function fmt(n){ return n.toLocaleString('cs-CZ'); }
+
+    // plynulé "napočítání" ceny
+    var animFrom = computePrice();
+    function animatePrice(to){
+      var from = animFrom, start = null, dur = 450;
+      function step(ts){
+        if(!start) start = ts;
+        var t = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        var val = Math.round((from + (to - from) * eased) / 10) * 10;
+        priceEl.textContent = fmt(val);
+        if(t < 1) requestAnimationFrame(step);
+        else { priceEl.textContent = fmt(to); animFrom = to; }
+      }
+      requestAnimationFrame(step);
+    }
+
+    var freqLabels = { once:'Jednorázově', regular:'Pravidelně' };
+    var condLabels = { maintained:'Udržovaný', neglected:'Zanedbaný' };
+
+    function render(){
+      // slider fill (pro CSS gradient v thumbu)
+      var pct = ((state.area - 50) / (2500 - 50)) * 100;
+      areaInput.style.setProperty('--fill', pct + '%');
+      plotFill.style.width = Math.max(8, pct) + '%';
+
+      areaVal.textContent = fmt(state.area);
+      sumArea.textContent = fmt(state.area) + ' m²';
+      sumFreq.textContent = freqLabels[state.freq];
+      sumCond.textContent = condLabels[state.cond];
+
+      // poznámka pod cenou
+      var note = state.freq === 'regular'
+        ? 'Cena za jednu seč při pravidelné péči'
+        : 'Cena za jednorázové sečení';
+      note += state.cond === 'neglected'
+        ? ' o zanedbaný pozemek (včetně příplatku).'
+        : ' o udržovaný pozemek.';
+      priceNote.textContent = note;
+
+      animatePrice(computePrice());
+    }
+
+    areaInput.addEventListener('input', function(){
+      state.area = parseInt(this.value, 10);
+      render();
+    });
+
+    // přepínací tlačítka (frekvence, stav)
+    document.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var group = this.getAttribute('data-group'); // freq | cond
+        var val   = this.getAttribute('data-val');
+        document.querySelectorAll('.opt[data-group="'+group+'"]').forEach(function(b){
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        if(group === 'freq') state.freq = val;
+        if(group === 'cond') state.cond = val;
+        render();
+      });
+    });
+
+    render();
+
+    /* ---------- "Nezávazně poptat tuto cenu" ---------- */
+    document.getElementById('ctaPoptat').addEventListener('click', function(){
+      var price = computePrice();
+      var msg = 'Dobrý den, mám zájem o údržbu pozemku o ploše ' + fmt(state.area) + ' m². '
+              + 'Frekvence: ' + freqLabels[state.freq].toLowerCase() + ', stav pozemku: ' + condLabels[state.cond].toLowerCase() + '. '
+              + 'Orientační cena z kalkulačky je ' + fmt(price) + ' Kč. Prosím o nezávaznou nabídku.';
+      var messageField = document.getElementById('message');
+      messageField.value = msg;
+      document.getElementById('kontakt').scrollIntoView({ behavior:'smooth', block:'start' });
+      setTimeout(function(){ document.getElementById('name').focus({ preventScroll:true }); }, 600);
+    });
+
+    /* ====================================================
+       BEFORE / AFTER posuvník
+    ==================================================== */
+    var ba = document.getElementById('ba');
+    var baBefore = document.getElementById('baBefore');
+    var baHandle = document.getElementById('baHandle');
+    var dragging = false;
+
+    function setBA(clientX){
+      var rect = ba.getBoundingClientRect();
+      var x = Math.min(Math.max(clientX - rect.left, 0), rect.width);
+      var pct = (x / rect.width) * 100;
+      baBefore.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      baHandle.style.left = pct + '%';
+    }
+    function startDrag(e){ dragging = true; setBA((e.touches ? e.touches[0] : e).clientX); }
+    function moveDrag(e){ if(!dragging) return; setBA((e.touches ? e.touches[0] : e).clientX); }
+    function endDrag(){ dragging = false; }
+
+    ba.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    ba.addEventListener('touchstart', startDrag, { passive:true });
+    window.addEventListener('touchmove', moveDrag, { passive:true });
+    window.addEventListener('touchend', endDrag);
+
+    /* ====================================================
+       ODESLÁNÍ FORMULÁŘE (Resend přes Cloudflare funkci)
+    ==================================================== */
+    var form = document.getElementById('poptavka');
+    var submitBtn = document.getElementById('submitBtn');
+    var formMsg = document.getElementById('formMsg');
+
+    function showMsg(text, ok){
+      formMsg.textContent = text;
+      formMsg.classList.remove('hidden');
+      formMsg.className = 'mt-3 text-center text-sm ' + (ok ? 'text-grass' : 'text-red-600');
+    }
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var name  = document.getElementById('name').value.trim();
+      var phone = document.getElementById('phone').value.trim();
+
+      if(!name || !phone){
+        showMsg('Vyplňte prosím jméno a telefon.', false);
+        return;
+      }
+
+      var payload = {
+        name: name,
+        phone: phone,
+        address: document.getElementById('address').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      var original = submitBtn.textContent;
+      submitBtn.textContent = 'Odesílám...';
+
+      try{
+        var res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error('bad status');
+        form.reset();
+        showMsg('Děkujeme, poptávku máme. Ozveme se do 24 hodin.', true);
+      }catch(err){
+        showMsg('Odeslání se nezdařilo. Zavolejte nám prosím na +420 777 123 456.', false);
+      }finally{
+        submitBtn.disabled = false;
+        submitBtn.textContent = original;
+      }
+    });
+
+  })();
+  </script>
+</body>
+</html>
